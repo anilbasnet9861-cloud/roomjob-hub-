@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>RoomJob Hub Nepal - Find Rooms & Jobs in Nepal</title>
+    <meta name="description" content="Find rooms, jobs, and post listings in Nepal. Your one-stop platform for accommodation and employment opportunities.">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f8f9fa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: #2c5aa0;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: #2c5aa0;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #2c5aa0 0%, #1e3a8a 100%);
+            color: white;
+            padding: 4rem 0;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 50px;
+            padding: 0.5rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+
+        .search-form {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .search-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-size: 1rem;
+            outline: none;
+        }
+
+        .search-btn {
+            background: #2c5aa0;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .search-btn:hover {
+            background: #1e3a8a;
+        }
+
+        /* Features Section */
+        .features {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c5aa0;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            width: 80px;
+            height: 80px;
+            background: #e3f2fd;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2rem;
+            color: #2c5aa0;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #2c5aa0;
+        }
+
+        .feature-card p {
+            color: #666;
+            margin-bottom: 1.5rem;
+        }
+
+        .feature-btn {
+            background: #2c5aa0;
+            color: white;
+            padding: 0.8rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background-color 0.3s ease;
+        }
+
+        .feature-btn:hover {
+            background: #1e3a8a;
+        }
+
+        /* Latest Rooms Section */
+        .latest-rooms {
+            padding: 4rem 0;
+            background: #f8f9fa;
+        }
+
+        .rooms-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .room-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .room-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .room-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(45deg, #e3f2fd, #bbdefb);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #2c5aa0;
+            font-size: 3rem;
+        }
+
+        .room-content {
+            padding: 1.5rem;
+        }
+
+        .room-title {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: #2c5aa0;
+        }
+
+        .room-location {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .room-price {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #2c5aa0;
+        }
+
+        /* Latest Jobs Section */
+        .latest-jobs {
+            padding: 4rem 0;
+            background: white;
+        }
+
+        .jobs-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .job-item {
+            background: #f8f9fa;
+            padding: 1.5rem;
+            border-radius: 10px;
+            border-left: 4px solid #2c5aa0;
+            transition: background-color 0.3s ease;
+        }
+
+        .job-item:hover {
+            background: #e3f2fd;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-title {
+            font-size: 1.2rem;
+            color: #2c5aa0;
+            font-weight: 600;
+        }
+
+        .job-salary {
+            background: #2c5aa0;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        .job-company {
+            color: #666;
+            margin-bottom: 0.5rem;
+        }
+
+        .job-location {
+            color: #888;
+            font-size: 0.9rem;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5aa0;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .search-form {
+                flex-direction: column;
+                gap: 1rem;
+            }
+            
+            .search-container {
+                border-radius: 15px;
+                padding: 1rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header role="banner">
+        <nav class="container" role="navigation" aria-label="Main navigation">
+            <a href="#" class="logo" aria-label="RoomJob Hub Nepal">RoomJob Hub Nepal</a>
+            <ul class="nav-links">
+                <li><a href="#rooms" aria-label="Browse rooms">Rooms</a></li>
+                <li><a href="#jobs" aria-label="Browse jobs">Jobs</a></li>
+                <li><a href="#post" aria-label="Post a listing">Post Listing</a></li>
+                <li><a href="#about" aria-label="About us">About</a></li>
+                <li><a href="#contact" aria-label="Contact us">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main role="main">
+        <section class="hero" aria-labelledby="hero-title">
+            <div class="container">
+                <h1 id="hero-title">Find Your Perfect Room & Job in Nepal</h1>
+                <p>Connect with the best accommodation and employment opportunities across Nepal</p>
+                
+                <div class="search-container" role="search">
+                    <form class="search-form" aria-label="Search for rooms and jobs">
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            placeholder="Keywords (e.g., Software Developer, Furnished Room)"
+                            aria-label="Search keywords"
+                            required
+                        >
+                        <input 
+                            type="text" 
+                            class="search-input" 
+                            placeholder="Location (e.g., Kathmandu, Pokhara)"
+                            aria-label="Search location"
+                            required
+                        >
+                        <button type="submit" class="search-btn" aria-label="Search">
+                            Search
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <section class="features" aria-labelledby="features-title">
+            <div class="container">
+                <h2 id="features-title" class="section-title">What We Offer</h2>
+                <div class="features-grid">
+                    <article class="feature-card" role="article">
+                        <div class="feature-icon" aria-hidden="true">🏠</div>
+                        <h3>Find Rooms</h3>
+                        <p>Discover affordable and comfortable accommodation options across Nepal. From shared rooms to private apartments.</p>
+                        <button class="feature-btn" aria-label="Browse available rooms">Browse Rooms</button>
+                    </article>
+
+                    <article class="feature-card" role="article">
+                        <div class="feature-icon" aria-hidden="true">💼</div>
+                        <h3>Find Jobs</h3>
+                        <p>Explore career opportunities in various sectors. Connect with top employers and find your dream job in Nepal.</p>
+                        <button class="feature-btn" aria-label="Browse available jobs">Browse Jobs</button>
+                    </article>
+
+                    <article class="feature-card" role="article">
+                        <div class="feature-icon" aria-hidden="true">📝</div>
+                        <h3>Post Listing</h3>
+                        <p>Have a room to rent or a job opening? Post your listing and reach thousands of potential tenants or employees.</p>
+                        <button class="feature-btn" aria-label="Post a new listing">Post Listing</button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest-rooms" aria-labelledby="rooms-title">
+            <div class="container">
+                <h2 id="rooms-title" class="section-title">Latest Rooms Available</h2>
+                <div class="rooms-grid">
+                    <article class="room-card" role="article">
+                        <div class="room-image" aria-hidden="true">🏠</div>
+                        <div class="room-content">
+                            <h3 class="room-title">Cozy Studio in Thamel</h3>
+                            <p class="room-location">📍 Thamel, Kathmandu</p>
+                            <p class="room-price">NPR 15,000/month</p>
+                        </div>
+                    </article>
+
+                    <article class="room-card" role="article">
+                        <div class="room-image" aria-hidden="true">🏠</div>
+                        <div class="room-content">
+                            <h3 class="room-title">Modern 2BHK in Baneshwor</h3>
+                            <p class="room-location">📍 Baneshwor, Kathmandu</p>
+                            <p class="room-price">NPR 25,000/month</p>
+                        </div>
+                    </article>
+
+                    <article class="room-card" role="article">
+                        <div class="room-image" aria-hidden="true">🏠</div>
+                        <div class="room-content">
+                            <h3 class="room-title">Furnished Room in Lakeside</h3>
+                            <p class="room-location">📍 Lakeside, Pokhara</p>
+                            <p class="room-price">NPR 12,000/month</p>
+                        </div>
+                    </article>
+
+                    <article class="room-card" role="article">
+                        <div class="room-image" aria-hidden="true">🏠</div>
+                        <div class="room-content">
+                            <h3 class="room-title">Student-Friendly Room in Kirtipur</h3>
+                            <p class="room-location">📍 Kirtipur, Kathmandu</p>
+                            <p class="room-price">NPR 8,000/month</p>
+                        </div>
+                    </article>
+
+                    <article class="room-card" role="article">
+                        <div class="room-image" aria-hidden="true">🏠</div>
+                        <div class="room-content">
+                            <h3 class="room-title">Luxury Apartment in Durbarmarg</h3>
+                            <p class="room-location">📍 Durbarmarg, Kathmandu</p>
+                            <p class="room-price">NPR 45,000/month</p>
+                        </div>
+                    </article>
+
+                    <article class="room-card" role="article">
+                        <div class="room-image" aria-hidden="true">🏠</div>
+                        <div class="room-content">
+                            <h3 class="room-title">Budget Room in Patan</h3>
+                            <p class="room-location">📍 Patan, Lalitpur</p>
+                            <p class="room-price">NPR 10,000/month</p>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="latest-jobs" aria-labelledby="jobs-title">
+            <div class="container">
+                <h2 id="jobs-title" class="section-title">Latest Job Openings</h2>
+                <div class="jobs-list">
+                    <article class="job-item" role="article">
+                        <div class="job-header">
+                            <h3 class="job-title">Software Developer</h3>
+                            <span class="job-salary">NPR 80K-120K</span>
+                        </div>
+                        <p class="job-company">Tech Solutions Nepal</p>
+                        <p class="job-location">📍 Kathmandu, Remote</p>
+                    </article>
+
+                    <article class="job-item" role="article">
+                        <div class="job-header">
+                            <h3 class="job-title">Marketing Manager</h3>
+                            <span class="job-salary">NPR 60K-90K</span>
+                        </div>
+                        <p class="job-company">Digital Marketing Pro</p>
+                        <p class="job-location">📍 Pokhara</p>
+                    </article>
+
+                    <article class="job-item" role="article">
+                        <div class="job-header">
+                            <h3 class="job-title">English Teacher</h3>
+                            <span class="job-salary">NPR 25K-40K</span>
+                        </div>
+                        <p class="job-company">International Language School</p>
+                        <p class="job-location">📍 Kathmandu</p>
+                    </article>
+
+                    <article class="job-item" role="article">
+                        <div class="job-header">
+                            <h3 class="job-title">Tourism Guide</h3>
+                            <span class="job-salary">NPR 30K-50K</span>
+                        </div>
+                        <p class="job-company">Nepal Adventure Tours</p>
+                        <p class="job-location">📍 Pokhara, Kathmandu</p>
+                    </article>
+
+                    <article class="job-item" role="article">
+                        <div class="job-header">
+                            <h3 class="job-title">Accountant</h3>
+                            <span class="job-salary">NPR 35K-55K</span>
+                        </div>
+                        <p class="job-company">Finance Solutions Ltd</p>
+                        <p class="job-location">📍 Lalitpur</p>
+                    </article>
+
+                    <article class="job-item" role="article">
+                        <div class="job-header">
+                            <h3 class="job-title">Content Writer</h3>
+                            <span class="job-salary">NPR 20K-35K</span>
+                        </div>
+                        <p class="job-company">Content Creation Nepal</p>
+                        <p class="job-location">📍 Remote</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer role="contentinfo">
+        <div class="container">
+            <p>&copy; 2024 RoomJob Hub Nepal. All rights reserved.</p>
+            <p>Connecting people with opportunities across Nepal</p>
+        </div>
+    </footer>
+</body>
+</html>
